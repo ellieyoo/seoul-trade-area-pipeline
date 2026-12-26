@@ -1,0 +1,8 @@
+SELECT
+  CAST(STDR_YYQU_CD AS STRING) AS yyqu_cd,
+  CAST(TRDAR_CD AS STRING) AS trdar_cd,
+  CAST(TOT_FLPOP_CO AS FLOAT64) AS total_flow
+
+FROM {{ source('raw', 'raw_flow') }}
+
+WHERE CAST(STDR_YYQU_CD AS STRING) = '20262'
